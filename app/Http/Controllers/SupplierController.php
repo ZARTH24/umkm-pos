@@ -18,7 +18,7 @@ class SupplierController extends Controller
 
     public function store(Request $request) {
         $request->validate([
-            'nama_supplier'=>'required|unique:supplier,nama_supplier',
+            'nama_supplier'=>'required|unique:suppliers,nama_supplier',
             'kontak'=>'nullable',
             'alamat'=>'nullable',
             'catatan'=>'nullable'
@@ -35,7 +35,7 @@ class SupplierController extends Controller
     public function update(Request $request, $id) {
         $item = Supplier::findOrFail($id);
         $request->validate([
-            'nama_supplier'=>'required|unique:supplier,nama_supplier,'.$id,
+            'nama_supplier'=>'required|unique:suppliers,nama_supplier,'.$id,
             'kontak'=>'nullable',
             'alamat'=>'nullable',
             'catatan'=>'nullable'

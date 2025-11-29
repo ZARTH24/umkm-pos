@@ -17,7 +17,7 @@ class SatuanController extends Controller
     }
 
     public function store(Request $request) {
-        $request->validate(['nama_satuan'=>'required|unique:satuan,nama_satuan']);
+        $request->validate(['nama_satuan'=>'required|unique:satuans,nama_satuan']);
         Satuan::create($request->all());
         return redirect()->route('satuan.index')->with('success','Satuan berhasil ditambahkan');
     }
@@ -29,7 +29,7 @@ class SatuanController extends Controller
 
     public function update(Request $request, $id) {
         $item = Satuan::findOrFail($id);
-        $request->validate(['nama_satuan'=>'required|unique:satuan,nama_satuan,'.$id]);
+        $request->validate(['nama_satuan'=>'required|unique:satuans,nama_satuan,'.$id]);
         $item->update($request->all());
         return redirect()->route('satuan.index')->with('success','Satuan berhasil diupdate');
     }

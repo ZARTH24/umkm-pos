@@ -22,7 +22,7 @@ class ProdukController extends Controller
 
     public function store(Request $request) {
         $request->validate([
-            'kode_barang'=>'required|unique:produk,kode_barang',
+            'kode_barang'=>'required|unique:produks,kode_barang',
             'nama_produk'=>'required',
             'kategori_id'=>'required',
             'satuan_id'=>'required',
@@ -45,7 +45,7 @@ class ProdukController extends Controller
     public function update(Request $request, $id) {
         $produk = Produk::findOrFail($id);
         $request->validate([
-            'kode_barang'=>'required|unique:produk,kode_barang,'.$id,
+            'kode_barang'=>'required|unique:produks,kode_barang,'.$id,
             'nama_produk'=>'required',
             'kategori_id'=>'required',
             'satuan_id'=>'required',

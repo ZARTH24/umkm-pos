@@ -29,9 +29,9 @@ class PenjualanController extends Controller
     public function store(Request $request) {
         $request->validate([
             'items' => 'required|array',
-            'items.*.produk_id' => 'required|exists:produk,id',
+            'items.*.produk_id' => 'required|exists:produks,id',
             'items.*.jumlah' => 'required|integer|min:1',
-            'metode_pembayaran_id'=>'required|exists:metode_pembayaran,id'
+            'metode_pembayaran_id'=>'required|exists:metode_pembayarans,id'
         ]);
 
         DB::beginTransaction();
