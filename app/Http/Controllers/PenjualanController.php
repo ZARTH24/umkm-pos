@@ -13,25 +13,28 @@ use Illuminate\Support\Facades\Auth;
 class PenjualanController extends Controller
 {
     // Tampilkan daftar transaksi
-    public function index() {
-        $penjualan = TransaksiPenjualan::with('user','metode_pembayaran','details.produk')->get();
+    public function index()
+    {
+        $penjualan = TransaksiPenjualan::with('user', 'metode_pembayaran', 'details.produk')->get();
         return view('admin.penjualan.index', compact('penjualan'));
     }
 
     // Tampilkan form buat transaksi baru
-    public function create() {
-        $produks = Produk::where('status','aktif')->where('stok','>',0)->get();
+    public function create()
+    {
+        $produks = Produk::where('status', 'aktif')->where('stok', '>', 0)->get();
         $metode = MetodePembayaran::all();
-        return view('admin.penjualan.create', compact('produks','metode'));
+        return view('admin.penjualan.create', compact('produks', 'metode'));
     }
 
     // Simpan transaksi
-    public function store(Request $request) {
+    public function store(Request $request)
+    {
         $request->validate([
             'items' => 'required|array',
-            'items.*.produk_id' => 'required|exists:produk,id',
+            'items.*.produk_id' => 'required|exists:produks,id',
             'items.*.jumlah' => 'required|integer|min:1',
-            'metode_pembayaran_id'=>'required|exists:metode_pembayaran,id'
+            'metode_pembayaran_id' => 'required|exists:metode_pembayarans,id'
         ]);
 
         DB::beginTransaction();
@@ -46,14 +49,14 @@ class PenjualanController extends Controller
 
             $totalTransaksi = 0;
 
-            foreach($request->items as $item){
+            foreach ($request->items as $item) {
                 $produk = Produk::lockForUpdate()->find($item['produk_id']);
 
-                if(!$produk){
+                if (!$produk) {
                     throw new \Exception("Produk ID {$item['produk_id']} tidak ditemukan");
                 }
 
-                if($produk->stok < $item['jumlah']){
+                if ($produk->stok < $item['jumlah']) {
                     throw new \Exception("Stok {$produk->nama_produk} tidak mencukupi");
                 }
 
@@ -77,11 +80,18 @@ class PenjualanController extends Controller
 
             DB::commit();
 
-            return redirect()->route('penjualan.index')->with('success','Penjualan berhasil disimpan');
-
-        } catch (\Exception $e){
+            return redirect()->route('penjualan.index')->with('success', 'Penjualan berhasil disimpan');
+        } catch (\Exception $e) {
             DB::rollBack();
-            return redirect()->back()->with('error', 'Terjadi kesalahan: '.$e->getMessage());
+            return redirect()->back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage());
         }
+    }
+
+    public function showDetail($id)
+    {
+        $transaksi = TransaksiPenjualan::with('user', 'metode_pembayaran', 'details.produk')
+            ->findOrFail($id);
+
+        return view('admin.penjualan.detail', compact('transaksi'));
     }
 }

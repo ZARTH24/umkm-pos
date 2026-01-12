@@ -25,5 +25,7 @@ Route::middleware(['admin'])->group(function () {
     Route::resource('supplier', SupplierController::class);
     Route::resource('metode-pembayaran', MetodePembayaranController::class);
     Route::resource('pembelian', PembelianController::class);
+    Route::get('/pembelian/{id}/detail', [PembelianController::class, 'showDetail'])->name('pembelian.detail');
     Route::resource('penjualan', PenjualanController::class);
+    Route::get('/penjualan/{id}/detail', [PenjualanController::class, 'showDetail'])->name('penjualan.detail');
 });

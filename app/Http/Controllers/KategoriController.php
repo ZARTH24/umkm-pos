@@ -17,7 +17,7 @@ class KategoriController extends Controller
     }
 
     public function store(Request $request) {
-        $request->validate(['nama_kategori'=>'required|unique:kategori,nama_kategori']);
+        $request->validate(['nama_kategori'=>'required|unique:kategoris,nama_kategori']);
         Kategori::create($request->all());
         return redirect()->route('kategori.index')->with('success','Kategori berhasil ditambahkan');
     }
@@ -29,7 +29,7 @@ class KategoriController extends Controller
 
     public function update(Request $request, $id) {
         $item = Kategori::findOrFail($id);
-        $request->validate(['nama_kategori'=>'required|unique:kategori,nama_kategori,'.$id]);
+        $request->validate(['nama_kategori'=>'required|unique:kategoris,nama_kategori,'.$id]);
         $item->update($request->all());
         return redirect()->route('kategori.index')->with('success','Kategori berhasil diupdate');
     }

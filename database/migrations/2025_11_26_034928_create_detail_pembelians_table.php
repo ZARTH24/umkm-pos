@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('jumlah');
             $table->decimal('harga_modal', 15, 2);
             $table->decimal('subtotal', 15, 2);
+            $table->timestamps();
         });
     }
 
